@@ -70,6 +70,10 @@ uv pip install -e .
 
 Editable installation allows changes to the source code to be reflected without reinstalling the package.
 
+### Update an existing installation
+
+If your checkout uses Python 3.9, install the updated source in a separate Python 3.11 environment. If you already use Python 3.11, reinstall the editable package after updating your checkout so the installer picks up dependency changes. See the [upgrade and test commands](docs/source/getting_started/installation.md#update-an-existing-installation).
+
 ## Getting started
 
 apiFISH provides Python functions that can be used individually or combined into image-analysis workflows.
