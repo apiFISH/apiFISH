@@ -12,10 +12,9 @@ from ..image.preprocess import cast_img_float64
 from ..image.preprocess import cast_img_uint8
 from ..image.preprocess import cast_img_uint16
 
-from skimage.morphology.footprints import square
-from skimage.morphology.footprints import diamond
-from skimage.morphology.footprints import rectangle
-from skimage.morphology.footprints import disk
+from skimage.morphology import diamond
+from skimage.morphology import disk
+from skimage.morphology import footprint_rectangle
 from skimage.morphology import binary_dilation
 from skimage.morphology import dilation
 from skimage.morphology import binary_erosion
@@ -48,7 +47,7 @@ def _define_kernel(shape, size, dtype):
 
     Returns
     -------
-    kernel : skimage.morphology.selem object
+    kernel : np.ndarray
         Kernel to use with a skimage filter.
 
     """
@@ -58,9 +57,9 @@ def _define_kernel(shape, size, dtype):
     elif shape == "disk":
         kernel = disk(size, dtype=dtype)
     elif shape == "rectangle" and isinstance(size, (tuple, list)):
-        kernel = rectangle(size[0], size[1], dtype=dtype)
+        kernel = footprint_rectangle((size[0], size[1]), dtype=dtype)
     elif shape == "square":
-        kernel = square(size, dtype=dtype)
+        kernel = footprint_rectangle((size, size), dtype=dtype)
     else:
         raise ValueError(
             "Kernel definition is wrong. Shape of the kernel "
