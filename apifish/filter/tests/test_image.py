@@ -471,3 +471,30 @@ def test_erosion_filter():
     expected_x = expected_x.astype(bool)
     assert_array_equal(filtered_x, expected_x)
     assert filtered_x.dtype == bool
+
+
+def test_boolean_morphology_with_even_footprint():
+    image = np.zeros((6, 7), dtype=bool)
+    image[2, 3] = True
+    image[0, 0] = True
+
+    expected_dilation = np.zeros_like(image)
+    expected_dilation[1:3, 2:5] = True
+    expected_dilation[0, :2] = True
+    dilated = stack.dilation_filter(image, "rectangle", (2, 3))
+
+    expected_erosion = np.ones_like(image)
+    expected_erosion[2:4, 2:5] = False
+    expected_erosion[:2, :2] = False
+    eroded = stack.erosion_filter(~image, "rectangle", (2, 3))
+
+    assert_array_equal(dilated, expected_dilation)
+    assert_array_equal(eroded, expected_erosion)
+    assert dilated.dtype == eroded.dtype == bool
+
+
+def test_boolean_morphology_with_empty_footprint():
+    image = x.astype(bool)
+
+    assert_array_equal(stack.dilation_filter(image, "square", 0), np.zeros_like(image))
+    assert_array_equal(stack.erosion_filter(image, "square", 0), np.ones_like(image))

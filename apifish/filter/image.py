@@ -15,10 +15,10 @@ from ..image.preprocess import cast_img_uint16
 from skimage.morphology import diamond
 from skimage.morphology import disk
 from skimage.morphology import footprint_rectangle
-from skimage.morphology import binary_dilation
 from skimage.morphology import dilation
-from skimage.morphology import binary_erosion
 from skimage.morphology import erosion
+from skimage.morphology import mirror_footprint
+from skimage.morphology import pad_footprint
 from skimage.filters import rank
 from skimage.filters import gaussian
 
@@ -433,13 +433,15 @@ def dilation_filter(image, kernel_shape=None, kernel_size=None):
     else:
         kernel = _define_kernel(shape=kernel_shape, size=kernel_size, dtype=image.dtype)
 
-    # apply filter
+    # Match the footprint orientation and neutral borders of binary dilation.
     if image.dtype == bool:
-        image_filtered = binary_dilation(image, kernel)
-    else:
-        image_filtered = dilation(image, kernel)
+        if kernel is not None:
+            if kernel.size == 0:
+                return np.zeros_like(image)
+            kernel = mirror_footprint(pad_footprint(kernel))
+        return dilation(image, kernel, mode="ignore")
 
-    return image_filtered
+    return dilation(image, kernel)
 
 
 def erosion_filter(image, kernel_shape=None, kernel_size=None):
@@ -478,10 +480,12 @@ def erosion_filter(image, kernel_shape=None, kernel_size=None):
     else:
         kernel = _define_kernel(shape=kernel_shape, size=kernel_size, dtype=image.dtype)
 
-    # apply filter
+    # Preserve the binary filter's origin for even sizes and neutral borders.
     if image.dtype == bool:
-        image_filtered = binary_erosion(image, kernel)
-    else:
-        image_filtered = erosion(image, kernel)
+        if kernel is not None:
+            if kernel.size == 0:
+                return np.ones_like(image)
+            kernel = pad_footprint(kernel)
+        return erosion(image, kernel, mode="ignore")
 
-    return image_filtered
+    return erosion(image, kernel)

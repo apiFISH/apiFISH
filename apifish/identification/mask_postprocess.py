@@ -125,7 +125,7 @@ def clean_segmentation(
     image_cleaned = image.copy()
 
     # remove small object
-    if small_object_size is not None:
+    if small_object_size:
         image_cleaned = _remove_small_area(image_cleaned, small_object_size)
 
     # fill holes
@@ -157,10 +157,10 @@ def _remove_small_area(image, min_size):
         Cleaned image with shape (y, x).
 
     """
-    # remove small object
-    image_cleaned = remove_small_objects(image, min_size=min_size)
-
-    return image_cleaned
+    # Keep objects at min_size. A negative maximum preserves label validation
+    # for min_size=1, where scikit-image would otherwise skip processing.
+    max_size = -1 if min_size == 1 else min_size - 1
+    return remove_small_objects(image, max_size=max_size)
 
 
 def _fill_hole(image):
