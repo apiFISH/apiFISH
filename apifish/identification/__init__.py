@@ -75,7 +75,6 @@ from .cell_segmentation import (
     cell_watershed,
     from_distance_to_instances,
     get_watershed_relief,
-    unet_distance_edge_double,
 )
 from .mask_postprocess import (
     clean_segmentation,
@@ -94,11 +93,9 @@ from .nuc_segmentation import (
     apply_unet_3_classes,
     from_3_classes_to_instances,
     remove_segmented_nuc,
-    unet_3_classes_nuc,
 )
 
 _cell = [
-    "unet_distance_edge_double",
     "apply_unet_distance_double",
     "from_distance_to_instances",
     "cell_watershed",
@@ -107,7 +104,6 @@ _cell = [
 ]
 
 _nuc = [
-    "unet_3_classes_nuc",
     "apply_unet_3_classes",
     "from_3_classes_to_instances",
     "remove_segmented_nuc",

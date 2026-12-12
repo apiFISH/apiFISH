@@ -1,6 +1,6 @@
 # Installation
 
-The development version requires Python 3.11. Its TensorFlow and TensorFlow Addons dependencies provide Python 3.11 wheels for x86-64 Linux, Windows, and macOS. The test suite runs on Linux.
+The development version requires Python 3.11. The test suite runs on Linux.
 
 ## Install conda
 
