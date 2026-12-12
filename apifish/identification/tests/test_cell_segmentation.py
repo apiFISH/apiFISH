@@ -5,7 +5,6 @@ Unitary tests for apifish.segmentation.cell_segmentation module.
 """
 
 
-# TODO add test for apifish.segmentation.unet_distance_edge_double
 # TODO add test for apifish.segmentation.apply_unet_distance_double
 # TODO add test for apifish.segmentation.from_distance_to_instances
 # TODO add test for apifish.segmentation.cell_watershed

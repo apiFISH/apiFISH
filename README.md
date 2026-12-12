@@ -33,7 +33,7 @@ The package provides modular Python functions that can be combined into analysis
 
 apiFISH is a Python package. Its dependencies include NumPy, SciPy, scikit-image, scikit-learn, pandas, Matplotlib, Astropy, tifffile, and mrc.
 
-The pretrained segmentation models use Big-FISH, TensorFlow 2.12, and TensorFlow Addons 0.20. Big-FISH 0.6 uses internal TensorFlow APIs for checkpoint loading and inference that changed in later TensorFlow releases.
+Nucleus thresholding and cell watershed segmentation work with the standard installation. The U-Net application helpers accept compatible models supplied by the caller. apiFISH no longer provides pretrained U-Net loaders or installs Big-FISH, TensorFlow, or TensorFlow Addons.
 
 **Python compatibility:** The development version requires Python 3.11.
 
