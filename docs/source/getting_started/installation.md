@@ -1,6 +1,6 @@
 # Installation
 
-The development version requires Python 3.11. The test suite runs on Linux.
+The development version requires Python 3.13. The test suite runs on Linux.
 
 ## Install conda
 
@@ -16,7 +16,7 @@ You can choose between the lighter version `miniconda` or the full `anaconda` wh
 
 Open a **terminal** (for Windows user: from the Start menu, open the **Anaconda Prompt**). Create a conda environment and activate it:
 ```
-conda create -n apiFISH-env python=3.11 pip
+conda create -n apiFISH-env python=3.13 pip
 conda activate apiFISH-env
 ```
 
@@ -32,38 +32,38 @@ For a published release, check the Python requirements on [PyPI](https://pypi.or
 
 ## Update an existing installation
 
-From your existing apiFISH checkout, switch to the branch you want to test and update it from its upstream, for example with `git pull --ff-only`. Check that the selected revision requires Python 3.11 in `pyproject.toml`.
+From your existing apiFISH checkout, switch to the branch you want to test and update it from its upstream, for example with `git pull --ff-only`. Check that the selected revision requires Python 3.13 in `pyproject.toml`.
 
-### Move from Python 3.9 to 3.11
+### Move to Python 3.13
 
-Create a separate environment for Python 3.11. An existing virtual environment keeps the interpreter it was created with.
+Create a separate environment for Python 3.13. An existing virtual environment keeps the interpreter it was created with.
 
 On Linux or macOS with [uv](https://docs.astral.sh/uv/), run these commands from the repository root. The explicit interpreter paths let you run the commands even with another environment active.
 
 ```bash
-uv venv --python 3.11 venv/py311
-uv pip install --python venv/py311/bin/python -e . pytest pytest-cov
-venv/py311/bin/python --version
-uv pip check --python venv/py311/bin/python
-venv/py311/bin/python -m pytest --cov=./ --cov-report=xml -q
+uv venv --python 3.13 venv/py313
+uv pip install --python venv/py313/bin/python -e . pytest pytest-cov
+venv/py313/bin/python --version
+uv pip check --python venv/py313/bin/python
+venv/py313/bin/python -m pytest --cov=./ --cov-report=xml -q
 ```
 
-With Conda, including on Windows, create and activate a new environment with a different name from your Python 3.9 environment.
+With Conda, including on Windows, create and activate a new environment with a different name from your previous environment.
 
 ```bash
-conda create -n apiFISH-py311 python=3.11 pip
-conda activate apiFISH-py311
+conda create -n apiFISH-py313 python=3.13 pip
+conda activate apiFISH-py313
 python -m pip install -e . pytest pytest-cov
 python --version
 python -m pip check
 python -m pytest --cov=./ --cov-report=xml -q
 ```
 
-The version check should report Python 3.11. Running tests with `python -m pytest` uses that interpreter and its installed dependencies.
+The version check should report Python 3.13. Running tests with `python -m pytest` uses that interpreter and its installed dependencies.
 
-### Refresh an existing Python 3.11 environment
+### Refresh an existing Python 3.13 environment
 
-After updating your checkout, reinstall the editable package to apply dependency changes from `pyproject.toml`. Check that the environment reports Python 3.11 before proceeding. In an activated environment with pip, run the following commands.
+After updating your checkout, reinstall the editable package to apply dependency changes from `pyproject.toml`. Check that the environment reports Python 3.13 before proceeding. In an activated environment with pip, run the following commands.
 
 ```bash
 python --version
@@ -72,4 +72,4 @@ python -m pip check
 python -m pytest --cov=./ --cov-report=xml -q
 ```
 
-For an environment created with uv, rerun the uv installation, dependency check, and test commands above with the path to your existing Python 3.11 interpreter.
+For an environment created with uv, rerun the uv installation, dependency check, and test commands above with the path to your existing Python 3.13 interpreter.
