@@ -9,8 +9,8 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
-VENV_DIR="$ROOT_DIR/.venv-docs"
-PYTHON_VERSION="3.11"
+VENV_DIR="$ROOT_DIR/venv/docs-py313"
+PYTHON_VERSION="3.13"
 OUTPUT_DIR="$ROOT_DIR/docs/build/html"
 
 if ! command -v uv >/dev/null 2>&1; then

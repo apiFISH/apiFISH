@@ -10,18 +10,21 @@ readme = "README.md"
 authors = [{name='Arthur Imbert',email='arthur.imbert.pro@gmail.com'},{ name = "Marcelo Nollmann", email = "marcelo.nollmann@cbs.cnrs.fr" }]
 license = { file = "LICENSE" }
 keywords = []
-dependencies = ["astropy >= 4.3.1",
+dependencies = ["astropy == 8.0.3",
                 "matplotlib >= 3.0.2",
-                "numpy >= 1.24,<2",
+                "numpy == 2.4.6",
                 "scikit-image >= 0.26",
                 "scikit-learn >= 0.21.0",
-                "scipy >= 1.4.1",
+                "scipy == 1.17.1",
                 "pandas >= 0.24.0",
                 "mrc >= 0.1.5",
                 "tqdm >= 4.0.0",
                 "tifffile >= 2019.7.26"
                 ]
-requires-python = ">=3.11,<3.12"
+requires-python = ">=3.13,<3.14"
+
+[project.optional-dependencies]
+tensorflow = ["tensorflow == 2.22.0"]
 
 [project.urls]
 Homepage = "https://github.com/apiFISH/apiFISH"
