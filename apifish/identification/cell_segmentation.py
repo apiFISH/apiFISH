@@ -21,25 +21,6 @@ from skimage.segmentation import watershed
 # ### Unet models ###
 
 
-def unet_distance_edge_double():
-    """Load a pretrained Unet model to predict foreground and a distance map
-    to edge from nucleus and cell images.
-
-    Returns
-    -------
-    model : ``tensorflow.keras.model`` object
-        Pretrained Unet model.
-
-    """
-    # import  deep_learning subpackage
-    import bigfish.deep_learning as dl
-
-    # load model
-    model = dl.load_pretrained_model("double", "distance_edge")
-
-    return model
-
-
 def apply_unet_distance_double(
     model, nuc, cell, nuc_label, target_size=None, test_time_augmentation=False
 ):
@@ -48,8 +29,11 @@ def apply_unet_distance_double(
 
     Parameters
     ----------
-    model : ``tensorflow.keras.model`` object
-        Pretrained Unet model that predict distance to edges and cell surface.
+    model : object
+        Caller-supplied U-Net model. Its ``predict`` method accepts a list of
+        nucleus and cell NumPy batches, each with shape (1, y, x, 1).
+        The second and third outputs are the cell surface and distance maps,
+        each with shape (1, y, x, 1).
     nuc : np.ndarray, np.uint
         Original nucleus image with shape (y, x).
     cell : np.ndarray, np.uint

@@ -17,33 +17,15 @@ from .mask_postprocess import clean_segmentation, label_instances
 # ### Unet model ###
 
 
-def unet_3_classes_nuc():
-    """Load a pretrained Unet model to predict 3 classes from nucleus images:
-    background, edge and foreground.
-
-    Returns
-    -------
-    model : ``tensorflow.keras.model`` object
-        Pretrained Unet model.
-
-    """
-    # import  deep_learning subpackage
-    import bigfish.deep_learning as dl
-
-    # load model
-    model = dl.load_pretrained_model("nuc", "3_classes")
-
-    return model
-
-
 def apply_unet_3_classes(model, image, target_size=None, test_time_augmentation=False):
     """Segment image with a 3-classes trained model.
 
     Parameters
     ----------
-     model : ``tensorflow.keras.model`` object
-        Pretrained Unet model that predicts 3 classes from nucleus or cell
-        images (background, edge and foreground).
+    model : object
+        Caller-supplied U-Net model. Its ``predict`` method accepts a NumPy
+        batch with shape (1, y, x, 1) and returns predictions with shape
+        (1, y, x, 3) for background, edge and foreground.
     image : np.ndarray, np.uint
         Original image to segment with shape (y, x).
     target_size : int
@@ -240,7 +222,7 @@ def remove_segmented_nuc(image, nuc_mask, size_nuclei=2000):
 
     # reconstruct the missing nuclei by dilation
     s = disk(1).astype(original_dtype)
-    image_reconstructed = reconstruction(diff, image, selem=s)
+    image_reconstructed = reconstruction(diff, image, footprint=s)
     image_reconstructed = image_reconstructed.astype(original_dtype)
 
     # subtract the reconstructed image from the original one

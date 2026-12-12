@@ -14,17 +14,18 @@ from ..filter.image import mean_filter
 
 
 def compute_focus(image, neighborhood_size=31):
-    """Helmli and Scherer’s mean method is used as a focus metric.
+    r"""Helmli and Scherer’s mean method is used as a focus metric.
 
     For each pixel yx in a 2-d image, we compute the ratio:
 
     .. math::
 
-        R(y, x) = \\left \\{ \\begin{array}{rcl} \\frac{I(y, x)}{\\mu(y, x)} &
-        \\mbox{if} & I(y, x) \\ge \\mu(y, x) \\\ \\frac{\\mu(y, x)}{I(y, x)} &
-        \\mbox{otherwise} & \\end{array} \\right.
+        R(y, x) = \left \{ \begin{array}{rcl} \frac{I(y, x)}{\mu(y, x)} &
+        \mbox{if} & I(y, x) \ge \mu(y, x) \\
+        \frac{\mu(y, x)}{I(y, x)} &
+        \mbox{otherwise} & \end{array} \right.
 
-    with :math:`I(y, x)` the intensity of the pixel yx and :math:`\\mu(y, x)`
+    with :math:`I(y, x)` the intensity of the pixel yx and :math:`\mu(y, x)`
     the mean intensity of the pixels in its neighborhood.
 
     For a 3-d image, we compute this metric for each z surface.

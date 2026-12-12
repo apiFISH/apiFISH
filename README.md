@@ -33,31 +33,17 @@ The package provides modular Python functions that can be combined into analysis
 
 apiFISH is a Python package. Its dependencies include NumPy, SciPy, scikit-image, scikit-learn, pandas, Matplotlib, Astropy, tifffile, and mrc.
 
-The package also declares TensorFlow and TensorFlow Addons as dependencies for functionality involving deep-learning-based segmentation.
+Nucleus thresholding and cell watershed segmentation work with the standard installation. The U-Net application helpers accept compatible models supplied by the caller. apiFISH no longer provides pretrained U-Net loaders. TensorFlow 2.22.0 is available as an optional extra for caller-supplied models. Install it from the checkout with `uv pip install -e ".[tensorflow]"`.
 
-**Python compatibility:** The project's current development configuration uses Python 3.9. Some dependencies have restrictive version requirements, so Python 3.9 is the recommended starting point for a new analysis environment. Compatibility with newer Python versions should be verified against the dependency versions in `pyproject.toml`.
+**Python compatibility:** The development version requires Python 3.13.
 
 ### Install from PyPI
 
-Create a dedicated Python environment to avoid conflicts with other scientific software.
-
-Using [uv](https://docs.astral.sh/uv/):
+Create a dedicated Python environment that matches the requirements of the [published release](https://pypi.org/project/apifish/). To use the Python 3.13 development version, follow the source installation below.
 
 ```bash
-uv venv --python 3.9 .venv
-source .venv/bin/activate
-uv pip install apifish
+python -m pip install apifish
 ```
-
-Alternatively, using Conda:
-
-```bash
-conda create -n apifish python=3.9
-conda activate apifish
-pip install apifish
-```
-
-Installation may require additional attention to the compatibility of TensorFlow, TensorFlow Addons, and scikit-image. See the [installation documentation](https://apifish.readthedocs.io/en/latest/getting_started/installation.html) for further information.
 
 ### Install from source
 
@@ -69,10 +55,10 @@ cd apiFISH
 git checkout development
 ```
 
-Create and activate an environment:
+Create and activate an environment with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uv venv --python 3.9 .venv
+uv venv --python 3.13 .venv
 source .venv/bin/activate
 ```
 
@@ -83,6 +69,10 @@ uv pip install -e .
 ```
 
 Editable installation allows changes to the source code to be reflected without reinstalling the package.
+
+### Update an existing installation
+
+If your checkout uses an earlier Python version, install the updated source in a separate Python 3.13 environment. If you already use Python 3.13, reinstall the editable package after updating your checkout so the installer picks up dependency changes. See the [upgrade and test commands](docs/source/getting_started/installation.md#update-an-existing-installation).
 
 ## Getting started
 
@@ -160,7 +150,7 @@ Run the documentation build script:
 
 The script:
 
-- Creates `.venv-docs/` using Python 3.11.
+- Creates `venv/docs-py313/` using Python 3.13.
 - Installs the packages listed in `docs/requirements.txt`.
 - Installs apiFISH in editable mode without its runtime dependencies.
 - Builds the documentation with Sphinx.
@@ -191,7 +181,7 @@ To rebuild after changing documentation files or Python docstrings, simply rerun
 For stricter validation, run:
 
 ```bash
-.venv-docs/bin/python -m sphinx \
+venv/docs-py313/bin/python -m sphinx \
     -b html -n -W --keep-going \
     docs/source docs/build/html
 ```
